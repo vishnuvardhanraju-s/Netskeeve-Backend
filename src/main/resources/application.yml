@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: netskeeve
+  datasource:
+    url: jdbc:h2:file:./netskeeve-db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: dummy-google-client-id
+            client-secret: dummy-google-secret
+          facebook:
+            client-id: dummy-facebook-client-id
+            client-secret: dummy-facebook-secret
+
+server:
+  port: 8081
+
+netskeeve:
+  security:
+    jwt:
+      secret: MzRkYTRkZmQtNjhiNi00OWZmLTk5NWItNDY1NThlZjEzODU5YWE1OGNiZGItMTMyNC00YzM1LWFjNzMtMzBhYjQzMWVjOGE0
+      expirationMs: 86400000 # 24 hours
+  upload:
+    dir: e:/Netskeeve/uploads
